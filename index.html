@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Borges · Visão computacional</title>
+<meta name="description" content="Portfólio de Lucas Borges Krziminski: visão computacional que lê placas de caminhões e avalia basculantes, com vídeos dos resultados reais.">
+<meta property="og:title" content="Lucas Borges · Visão computacional">
+<meta property="og:description" content="Placas lidas em vídeo, decisões documentadas e o basculante em andamento.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucasborgeskrz.github.io/">
+<meta property="og:image" content="https://lucasborgeskrz.github.io/assets/media/poster_caminhao.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306080a'/%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' stroke='%233dff8f' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%233dff8f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- boot -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-box">
+    <p data-line>&gt; iniciando câmera CAM-01 ........ <b>ok</b></p>
+    <p data-line>&gt; carregando detector de placas .. <b>ok</b></p>
+    <p data-line>&gt; carregando OCR ................. <b>ok</b></p>
+    <p data-line>&gt; abrindo portfólio de Lucas ..... <b>ok</b></p>
+  </div>
+</div>
+
+<!-- moldura fixa da câmera -->
+<div class="hud" aria-hidden="true">
+  <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+  <div class="hud-top"><span class="rec"><i></i>REC</span><span id="camlabel">CAM-01 · ABERTURA</span><span id="clock">00:00:00</span></div>
+  <div class="hud-bottom"><span id="coords">x 000 · y 000</span><span>LUCAS BORGES KRZIMINSKI</span></div>
+</div>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<nav class="rail" aria-label="Seções">
+  <a href="#topo" data-cam="CAM-01 · ABERTURA" aria-label="Abertura"><i></i><span>abertura</span></a>
+  <a href="#projeto" data-cam="VISÃO GERAL" aria-label="Visão geral"><i></i><span>visão geral</span></a>
+  <a href="#casos" data-cam="PAINEL DE CASOS" aria-label="Casos"><i></i><span>casos</span></a>
+  <a href="#placa" data-cam="CAM-02 · PLACA DO CARRO" aria-label="Placa"><i></i><span>placa</span></a>
+  <a href="#caminhao" data-cam="CAM-03 · CAMINHÃO À NOITE" aria-label="Caminhão"><i></i><span>caminhão</span></a>
+  <a href="#simulador" data-cam="SIMULADOR DE VOTAÇÃO" aria-label="Simulador"><i></i><span>simulador</span></a>
+  <a href="#basculante" data-cam="CAM-04 · BASCULANTE" aria-label="Basculante"><i></i><span>basculante</span></a>
+  <a href="#decisoes" data-cam="LOG · DECISÕES" aria-label="Decisões"><i></i><span>decisões</span></a>
+  <a href="#contato" data-cam="CAM-06 · CONTATO" aria-label="Contato"><i></i><span>contato</span></a>
+</nav>
+
+<main>
+
+<!-- ========== HERO ========== -->
+<header id="topo" class="hero" data-cam="CAM-01 · ABERTURA">
+  <video class="hero-video" src="assets/media/caminhao_deteccao.mp4" poster="assets/media/poster_caminhao.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="dot"></span> estudante de Análise e Desenvolvimento de Sistemas · visão computacional</p>
+      <h1 class="split" aria-label="Lucas Borges Krziminski">
+        <span class="line"><span class="w">LUCAS</span> <span class="w">BORGES</span></span>
+        <span class="line sub"><span class="w">KRZIMINSKI</span></span>
+      </h1>
+      <p class="lead reveal" data-d="1">Ensino câmera a <mark data-scramble="ler placa">ler placa</mark>. De caminhão, de noite, com farol na cara, e dizendo na hora quando <em>não tem certeza</em>.</p>
+      <p class="summary reveal" data-d="2"><b>Em resumo:</b> desenvolvi um sistema que lê a placa de carros e caminhões em vídeo e avisa quando precisa de conferência humana. Também comecei a mesma ideia para saber se a caçamba de um caminhão está cheia ou vazia.</p>
+      <div class="cta reveal" data-d="2">
+        <a class="btn primary" href="#casos" data-detect="painel de casos">Ver os resultados em vídeo</a>
+        <a class="btn" href="#decisoes" data-detect="decisões">O que decidi e por quê</a>
+        <a class="btn" href="assets/curriculo-lucas-borges-krziminski.pdf" target="_blank" rel="noopener" data-detect="currículo">Currículo (PDF)</a>
+        <a class="btn" href="#contato" data-detect="contato">Contato</a>
+      </div>
+      <dl class="stats reveal" data-d="3">
+        <div><dt><span data-count="223">0</span>/<span data-count="223">0</span></dt><dd>leituras iguais do OCR na placa do carro, sem cadastro</dd></div>
+        <div><dt><span data-count="2">0</span></dt><dd>passagens reais validadas ponta a ponta</dd></div>
+        <div><dt><span data-count="3">0</span></dt><dd>alertas sonoros: aceita, confere, sem placa</dd></div>
+      </dl>
+    </div>
+
+    <aside class="plate-card reveal" data-d="2" aria-label="Demonstração da leitura de uma placa">
+      <p class="mono tiny">▌OCR · QUADRO A QUADRO</p>
+      <div class="plate" id="plate" role="img" aria-label="Placa SNC4G97">
+        <span class="band">BRASIL</span>
+        <span class="chars"><b>S</b><b>N</b><b>C</b><b>4</b><b class="g">G</b><b>9</b><b>7</b></span>
+      </div>
+      <p class="plate-note"><span class="mono">o 5º caractere era o problema:</span> o OCR lia <u>6</u>, <u>5</u> ou <u>0</u> no lugar do <u>G</u>.</p>
+      <button class="btn small" id="plate-again" data-detect="repetir">↻ ler de novo</button>
+    </aside>
+  </div>
+  <a href="#placa" class="scroll-hint mono" aria-label="Rolar">role para passar a câmera ↓</a>
+</header>
+
+<!-- ========== VISÃO GERAL ========== -->
+<section id="projeto" class="sec" data-cam="VISÃO GERAL">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker mono">01 / visão geral</p>
+      <h2>Do vídeo ao <span class="hl">evento</span>.</h2>
+      <p>O projeto, feito para a Granorte, usa uma câmera para identificar a placa de caminhões e carros que passam e entrega o resultado em um formato que o restante do sistema consiga usar. A prioridade que defini com o responsável foi a <b>leitura exata da placa, de ponta a ponta</b>.</p>
+    </header>
+
+    <div class="facts">
+      <article class="fact reveal" data-d="0"><span class="mono">contexto</span><b>Projeto para a Granorte</b><p>Desenvolvi todo o fluxo de visão, do vídeo ao evento, e conheço cada etapa. A API que recebe o evento também foi desenvolvida por mim, em dupla com um colega.</p></article>
+      <article class="fact reveal" data-d="1"><span class="mono">prazo</span><b>30/10/2026</b><p>Protótipo funcionando na sexta, com desenvolvimento entre 12 e 30 de outubro. Depois veio a frente do basculante.</p></article>
+      <article class="fact reveal" data-d="2"><span class="mono">meu papel</span><b>Visão computacional e API</b><p>Detector, dataset no Roboflow, OCR, votação entre quadros, regras de estabilidade, evento de saída, alertas e o registro de cada decisão. A API que recebe o evento, em dupla.</p></article>
+      <article class="fact reveal" data-d="3"><span class="mono">resultado</span><b>Placa lida e alerta</b><p>Evento com placa e status (auto ou conferência), vídeo anotado e alerta sonoro por situação.</p></article>
+    </div>
+
+    <ol class="pipe reveal" aria-label="Etapas do pipeline">
+      <li><b>01</b><span>Vídeo</span><small>câmera fixa ou de mão</small></li>
+      <li><b>02</b><span>Detector</span><small>caixa na placa, quadro a quadro</small></li>
+      <li><b>03</b><span>OCR</span><small>fast-plate-ocr</small></li>
+      <li><b>04</b><span>Votação</span><small>confiança × nitidez²</small></li>
+      <li><b>05</b><span>Estabilidade</span><small>cadastro e conferência</small></li>
+      <li><b>06</b><span>Evento e alerta</span><small>JSON, faixa e som</small></li>
+    </ol>
+
+    <h3 class="sheet-title reveal">Ficha técnica</h3>
+    <dl class="sheet reveal">
+      <div><dt>Detector de placas nos vídeos</dt><dd>open-image-models · <span class="mono">yolo-v9-t-640-license-plate-end2end</span></dd></div>
+      <div><dt>Detector treinado (linha de base)</dt><dd>YOLOv8s (Ultralytics 8.4.178), treinado no Google Colab com GPU Tesla T4</dd></div>
+      <div><dt>OCR</dt><dd>fast-plate-ocr 1.1.0 · modelo <span class="mono">cct-s-v2-global-model</span></dd></div>
+      <div><dt>Dataset (Roboflow)</dt><dd>464 imagens: 400 treino, 37 validação, 27 teste · 4 classes (placa_antiga, placa_dianteira, placa_mercosul, placa_traseira)</dd></div>
+      <div><dt>mAP50 no teste</dt><dd>0,995 em 27 imagens de teste, métrica de referência da detecção. O desempenho em vídeo é avaliado à parte, por passagem.</dd></div>
+      <div><dt>Votação entre quadros</dt><dd>peso = confiança do OCR × nitidez², com regra de estabilidade contra a votação simples</dd></div>
+      <div><dt>Fim de passagem</dt><dd>8 s sem leitura (com 2 s, um caminhão virava duas passagens)</dd></div>
+      <div><dt>Cadastro de placas</dt><dd>correção por distância máxima 1, sempre reportada separada da leitura bruta</dd></div>
+      <div><dt>Carro (garagem)</dt><dd>OJI1239 · 223 de 223 leituras do OCR iguais, sem cadastro</dd></div>
+      <div><dt>Caminhão (noite)</dt><dd>SNC4G97 · 1 passagem, 591 leituras válidas de 604 quadros lidos</dd></div>
+      <div><dt>Conjunto de teste</dt><dd>2 passagens reais (carro e caminhão), validadas ponta a ponta. A avaliação estatística está planejada com 5 a 10 passagens.</dd></div>
+      <div><dt>Reprodutibilidade</dt><dd>seed 28, versões fixas no <span class="mono">requirements.txt</span>, chave do Roboflow nos Secrets do Colab</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ========== LABORATÓRIO DE CASOS ========== -->
+<section id="casos" class="sec dark" data-cam="PAINEL DE CASOS">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker mono">02 / painel de casos</p>
+      <h2>Seis passagens. <span class="hl">Clique e compare.</span></h2>
+      <p>Todos os vídeos de resultado em um só lugar: carro, moto, caminhão à noite e as duas gerações do basculante. Escolha um caso, use as teclas <kbd>1</kbd> a <kbd>6</kbd> ou as setas, e veja o que o sistema decidiu em cada um.</p>
+    </header>
+
+    <div class="lab reveal" id="lab">
+      <ul class="lab-list" id="lab-list" role="tablist" aria-label="Casos"></ul>
+
+      <div class="lab-stage" id="lab-stage">
+        <div class="lab-screen" id="lab-screen">
+          <video id="lab-video" muted loop playsinline preload="none"></video>
+          <i class="lab-glitch"></i>
+          <span class="lab-tag mono" id="lab-tag"></span>
+          <button class="lab-snd btn small" id="lab-snd" hidden data-detect="som">🔇 som</button>
+        </div>
+        <div class="lab-bar">
+          <button class="btn small" id="lab-prev" aria-label="Caso anterior" data-detect="anterior">◀</button>
+          <div class="lab-prog"><i id="lab-prog"></i></div>
+          <button class="btn small" id="lab-next" aria-label="Próximo caso" data-detect="próximo">▶</button>
+          <button class="btn small" id="lab-play" aria-label="Pausar" data-detect="pausar">❚❚</button>
+        </div>
+      </div>
+
+      <div class="lab-info panel" id="lab-info">
+        <div class="lab-head">
+          <span class="chip" id="lab-chip"></span>
+          <h3 id="lab-title"></h3>
+        </div>
+        <dl class="lab-meta" id="lab-meta"></dl>
+        <p id="lab-note" class="lab-note"></p>
+        <pre class="json" id="lab-json" aria-live="polite"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PLACA DO CARRO ========== -->
+<section id="placa" class="sec" data-cam="CAM-02 · PLACA DO CARRO">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker mono">03 / placa do carro</p>
+      <h2>Placa achada, lida, <span class="hl">confirmada</span>.</h2>
+      <p>De dia, câmera na mão, carro em movimento. O detector acompanha a placa quadro a quadro e o OCR lê de novo a cada um. Aqui o resultado é o vídeo, não um slide.</p>
+    </header>
+
+    <div class="stage-grid">
+      <figure class="stage reveal" data-d="1">
+        <div class="frame">
+          <video id="v-garagem" src="assets/media/garagem_alerta.mp4" poster="assets/media/poster_garagem.jpg" controls playsinline preload="metadata"></video>
+          <span class="tag">teste1_garagem · com alerta sonoro (ative o som)</span>
+        </div>
+        <figcaption class="mono tiny">Caixa verde = detector. Faixa verde no vídeo = placa identificada.</figcaption>
+      </figure>
+
+      <div class="panel reveal" data-d="2">
+        <p class="mono tiny">EVENTO GERADO ▸ formato ilustrativo</p>
+        <pre class="json" id="json-garagem" aria-live="polite"></pre>
+        <div class="meter">
+          <div class="meter-top"><span>leituras do OCR iguais</span><b><span data-count="223">0</span> / 223</b></div>
+          <div class="bar"><i data-fill="100"></i></div>
+          <p class="tiny">Sem usar o cadastro de placas. O detector pronto achou a placa em todos os quadros que testei.</p>
+        </div>
+        <div class="callout warn">
+          <b>Escopo do teste:</b> 1 passagem, que demonstra o funcionamento ponta a ponta. A taxa de acerto estatística exige de 5 a 10 passagens de carros diferentes, e esse é o próximo passo.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CAMINHÃO ========== -->
+<section id="caminhao" class="sec dark" data-cam="CAM-03 · CAMINHÃO À NOITE">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker mono">04 / caminhão à noite</p>
+      <h2>O difícil: farol, neblina e um <span class="hl amber">G</span> que parece 6.</h2>
+      <p>O mesmo sistema, na pior condição que eu tinha. Aqui o sistema fez o que foi projetado: em vez de cravar uma placa incerta, marcou <b class="amber">conferir</b>.</p>
+    </header>
+
+    <div class="stage-grid rev">
+      <div class="panel reveal" data-d="1">
+        <p class="mono tiny">VOTAÇÃO ENTRE QUADROS</p>
+        <div class="seg" role="tablist" aria-label="Tipo de votação">
+          <button role="tab" aria-selected="false" data-vote="simple" data-detect="votação simples">votação simples</button>
+          <button role="tab" aria-selected="true" data-vote="weighted" data-detect="votação ponderada">conf. × nitidez²</button>
+        </div>
+        <div class="vote" id="vote">
+          <div class="vote-plate mono" id="vote-plate">SNC4G97</div>
+          <p class="vote-note" id="vote-note"></p>
+        </div>
+        <p class="mono tiny">O QUE O OCR DEVOLVEU, NAS 591 LEITURAS VÁLIDAS DO CAMINHÃO (4 MAIS FREQUENTES)</p>
+        <ul class="bars" id="ocrbars">
+          <li><span class="mono">SNC4<u>5</u>97</span><div class="bar"><i data-fill="100" data-n="311"></i></div><b>311</b></li>
+          <li class="truth"><span class="mono">SNC4<u>G</u>97</span><div class="bar"><i data-fill="25" data-n="78"></i></div><b>78</b></li>
+          <li><span class="mono">SNC4<u>0</u>97</span><div class="bar"><i data-fill="12" data-n="37"></i></div><b>37</b></li>
+          <li><span class="mono">SNC4<u>5</u>77</span><div class="bar"><i data-fill="6" data-n="20"></i></div><b>20</b></li>
+        </ul>
+        <p class="tiny">A leitura mais frequente do OCR (SNC4597) está errada, e a placa correta aparece em só 13% dos quadros. Por isso reporto sempre a leitura bruta e a corrigida pelo cadastro separadas, para não superestimar o acerto. No simulador abaixo dá para ver como o peso da votação resolve isso.</p>
+      </div>
+
+      <figure class="stage reveal" data-d="2">
+        <div class="frame night">
+          <video id="v-caminhao" src="assets/media/caminhao_alerta.mp4" poster="assets/media/poster_caminhao.jpg" controls playsinline preload="metadata"></video>
+          <span class="tag">teste1_caminhao · 1 min · caixa laranja = conferir</span>
+        </div>
+        <figcaption class="mono tiny">Câmera fixa da entrada, à noite. Este vídeo também compõe o conjunto de treino do detector, então vale como demonstração qualitativa, não como métrica.</figcaption>
+      </figure>
+    </div>
+
+    <div class="sound reveal">
+      <div>
+        <p class="kicker mono">alerta sonoro · gerado por código, sem arquivo de áudio</p>
+        <h3>Ouça o que a portaria ouviria.</h3>
+        <p>Pedido da empresa e do professor: tocar um som quando a placa é identificada. Fiz um som para cada situação, para dar para saber o resultado sem olhar para a tela.</p>
+      </div>
+      <div class="sound-btns">
+        <button class="snd ok" data-snd="auto" data-detect="placa identificada"><i>▲</i><b>Identificada</b><small>ding-dong que sobe</small></button>
+        <button class="snd warn" data-snd="conf" data-detect="conferir"><i>▼</i><b>Conferir</b><small>aviso que desce</small></button>
+        <button class="snd bad" data-snd="none" data-detect="sem placa"><i>■</i><b>Sem placa legível</b><small>três bipes graves</small></button>
+      </div>
+      <div class="banner" id="banner" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SIMULADOR DE VOTAÇÃO ========== -->
+<section id="simulador" class="sec" data-cam="SIMULADOR DE VOTAÇÃO">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker mono">05 / simulador de votação</p>
+      <h2>Mude o peso. <span class="hl">Veja a placa mudar.</span></h2>
+      <p>Cada ponto abaixo é uma leitura real do OCR no vídeo do caminhão à noite: 591 leituras válidas, tiradas do arquivo que o meu pipeline gerou. Escolha como os quadros votam e veja qual placa vence.</p>
+    </header>
+
+    <div class="sim reveal" id="sim">
+      <div class="panel sim-chart">
+        <div class="seg" role="tablist" aria-label="Como os quadros votam">
+          <button role="tab" aria-selected="false" data-mode="count" data-detect="contagem">contagem simples</button>
+          <button role="tab" aria-selected="false" data-mode="conf" data-detect="confiança">confiança do OCR</button>
+          <button role="tab" aria-selected="true" data-mode="weighted" data-detect="confiança × nitidez">confiança × nitidez<sup>k</sup></button>
+        </div>
+        <label class="sim-k" id="sim-kwrap"><span class="mono tiny">expoente da nitidez k = <b id="sim-kv">2</b></span>
+          <input type="range" id="sim-k" min="0" max="3" step="0.5" value="2" aria-label="Expoente da nitidez"></label>
+        <canvas id="sim-cv" role="img" aria-label="Leituras do OCR por tempo e nitidez; o tamanho do ponto é o peso do voto"></canvas>
+        <p class="sim-legend mono tiny"><i class="g"></i> SNC4G97 <i class="r"></i> SNC4597 <i class="o"></i> outras leituras · tamanho do ponto = peso do voto</p>
+        <p class="mono tiny" id="sim-tip">Passe o mouse ou toque em um ponto para ver a leitura.</p>
+      </div>
+
+      <div class="panel sim-out" aria-live="polite">
+        <p class="mono tiny">PLACA VENCEDORA</p>
+        <div class="sim-plate mono" id="sim-plate"></div>
+        <p class="sim-verdict" id="sim-verdict"></p>
+
+        <p class="mono tiny">1º A VOTAÇÃO ESCOLHE O FORMATO</p>
+        <div class="sim-fmt">
+          <div class="row" id="sim-fm-row"><span class="mono">Mercosul <small>SNC4G97</small></span><div class="bar"><i id="sim-fm"></i></div><b id="sim-fm-v"></b></div>
+          <div class="row" id="sim-fa-row"><span class="mono">antiga <small>SNC4597</small></span><div class="bar"><i id="sim-fa"></i></div><b id="sim-fa-v"></b></div>
+        </div>
+        <p class="sim-insight" id="sim-insight"></p>
+        <div class="sim-status" id="sim-status"></div>
+      </div>
+    </div>
+
+    <p class="mono tiny sim-src reveal">Fonte: <span class="mono">leituras_por_quadro.csv</span>, gerado pelo notebook no vídeo <span class="mono">teste1_caminhao</span> (604 quadros lidos, 591 com placa válida e confiança de pelo menos 0,10). A votação segue a regra do projeto: primeiro o formato, depois letra a letra.</p>
+  </div>
+</section>
+
+<!-- ========== BASCULANTE ========== -->
+<section id="basculante" class="sec" data-cam="CAM-04 · BASCULANTE">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker mono">06 / basculante</p>
+      <h2>Olhar dentro da <span class="hl">caçamba</span>.</h2>
+      <p>A mesma ideia aplicada a outro problema: câmera de cima, caminhão entrando ou saindo da balança, e o modelo dizendo o que há dentro da caçamba. O trabalho tem duas gerações: a primeira já entrega resultado em vídeo, a segunda está em andamento.</p>
+    </header>
+
+    <div class="gen reveal">
+      <span class="chip ok">resultado</span>
+      <h3>Geração 1: caçamba cheia ou vazia</h3>
+      <p>Câmera <b>Saída Basculante</b>, à noite. O modelo desenha a caixa sobre a caçamba e escreve o estado direto no vídeo.</p>
+    </div>
+    <div class="clips two">
+      <figure class="clip reveal" data-d="0">
+        <video src="assets/media/saida_cheio_pct.mp4" poster="assets/media/poster_saida_cheio.jpg" muted loop playsinline controls preload="none" data-lazy></video>
+        <figcaption><b>Com porcentagem.</b> A caçamba é marcada como "BASCULANTE CHEIO" com o valor do modelo, que fica entre 52% e 66% neste trecho.</figcaption>
+      </figure>
+      <figure class="clip reveal" data-d="1">
+        <video src="assets/media/saida_vazio_cheio_score.mp4" poster="assets/media/poster_saida_vazio.jpg" muted loop playsinline controls preload="none" data-lazy></video>
+        <figcaption><b>Com valor e cor.</b> Mesma passagem. O rótulo é "VAZIO" em verde enquanto o valor está entre 0,10 e 0,13 e vira "CHEIO" em vermelho quando sobe para 0,19 e estabiliza em 0,21.</figcaption>
+      </figure>
+    </div>
+
+    <div class="gen reveal" style="margin-top:80px">
+      <span class="chip">em andamento</span>
+      <h3>Geração 2: caçamba limpa ou suja</h3>
+      <p>Câmera <b>Entrada Basculante</b>, de dia. O interior só aparece por poucos segundos, quando o caminhão está entrando e perto da câmera. A primeira tarefa é achar e rotular esses quadros.</p>
+    </div>
+    <div class="stage-grid">
+      <figure class="stage reveal" data-d="1">
+        <div class="frame">
+          <img src="assets/media/basc_frame_c.jpg" alt="Caçamba de caminhão vista de cima, entrando na balança" loading="lazy">
+          <span class="tag">quadro real · Entrada Basculante</span>
+        </div>
+        <figcaption class="mono tiny">O interior da caçamba, visto de cima, é a região que o modelo precisa avaliar.</figcaption>
+      </figure>
+
+      <div class="panel reveal" data-d="2">
+        <p class="mono tiny">CLASSES E CRITÉRIO DE ROTULAGEM</p>
+        <ul class="classes">
+          <li data-detect="interior"><b class="mono c1">interior</b><span>piso e paredes internas visíveis, onde vai a carga. Aparece em <u>todo</u> quadro.</span></li>
+          <li data-detect="residuo_leve"><b class="mono c2">residuo_leve</b><span>barro, pó ou pedrinhas soltas, sem acúmulo relevante.</span></li>
+          <li data-detect="sedimento"><b class="mono c3">sedimento</b><span>acúmulo de material no interior, em quantidade relevante.</span></li>
+          <li data-detect="objeto"><b class="mono c4">objeto</b><span>pneu, ferramenta, saco: o que não é caçamba nem carga.</span></li>
+        </ul>
+        <div class="callout">
+          <b>Sujo</b> = qualquer sedimento ou objeto na chegada. Caminhão com lona fica de fora. Em caso de dúvida, o quadro não é marcado e vai para uma lista de revisão.
+        </div>
+        <div class="callout warn">
+          <b>Estado:</b> fase de rotulagem no Roboflow, com meta de 100 quadros ou mais. A avaliação virá em seguida, com divisão entre treino e teste <b>por vídeo</b>, para que o resultado reflita caminhões que o modelo nunca viu.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DECISÕES ========== -->
+<section id="decisoes" class="sec dark" data-cam="LOG · DECISÕES">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="kicker mono">07 / validação e decisões</p>
+      <h2>Número bom é o que <span class="hl">resiste à pergunta</span>.</h2>
+      <p>Antes de apresentar qualquer resultado, conferi como ele foi medido. Essas verificações mudaram decisões do projeto, e cada uma está documentada.</p>
+    </header>
+
+    <div class="finds">
+      <article class="find reveal" data-d="0"><span class="mono">verificação 01</span><h3>Detecção e vídeo avaliados separadamente</h3><p>O mAP50 de 0,995 mede a detecção em 27 imagens de teste. O desempenho em vídeo é avaliado à parte, por passagem, com gabarito de placas reais.</p></article>
+      <article class="find reveal" data-d="1"><span class="mono">verificação 02</span><h3>Dataset sem vazamento</h3><p>Identifiquei quadros do mesmo caminhão em treino, validação e teste. Esse vídeo passou a ser tratado como demonstração, e a divisão agora é por veículo.</p></article>
+      <article class="find reveal" data-d="2"><span class="mono">verificação 03</span><h3>Teste com placas reais</h3><p>Troquei o teste de OCR com placas de exemplo por um gabarito das passagens reais, para a taxa medir o que importa.</p></article>
+      <article class="find reveal" data-d="0"><span class="mono">verificação 04</span><h3>OCR puro e cadastro, lado a lado</h3><p>A correção pelo cadastro elevava o acerto aparente. Passei a reportar a leitura bruta e a corrigida separadas.</p></article>
+      <article class="find reveal" data-d="1"><span class="mono">verificação 05</span><h3>Detector adequado à cena</h3><p>O YOLO treinado não generalizou para a garagem. Adotei um detector pronto e documentei a comparação.</p></article>
+      <article class="find reveal" data-d="2"><span class="mono">verificação 06</span><h3>Credenciais fora do código</h3><p>A chave do Roboflow passou a ser lida dos Secrets do Colab, e a anterior será revogada.</p></article>
+    </div>
+
+    <div class="gap reveal">
+      <div class="gap-copy">
+        <p class="kicker mono">decisão · fim de passagem (gap_seg)</p>
+        <h3>Quando termina a passagem de um caminhão?</h3>
+        <p>Com 2 s de silêncio entre leituras, um caminhão virava duas passagens. Com 8 s, uma. O OCR e a votação não mudaram: só a definição de "fim".</p>
+        <div class="seg" role="tablist" aria-label="Valor de gap_seg">
+          <button role="tab" aria-selected="false" data-gap="2" data-detect="2 segundos">gap = 2 s</button>
+          <button role="tab" aria-selected="true" data-gap="8" data-detect="8 segundos">gap = 8 s</button>
+        </div>
+      </div>
+      <div class="gap-viz" id="gapviz" aria-live="polite">
+        <div class="track"><i class="seg-a" id="seg-a"></i><i class="seg-b" id="seg-b"></i></div>
+        <p class="gap-out"><b id="gap-n">1 passagem</b><span id="gap-reads" class="mono">591 leituras</span></p>
+      </div>
+    </div>
+
+    <ol class="decs">
+      <li class="reveal"><span class="mono">estabilidade</span> Se a placa muda conforme o peso da votação, o status vira <b class="amber">conferencia</b>. No caminhão: sem peso, SNC4597; com peso, SNC4G97.</li>
+      <li class="reveal"><span class="mono">segurar a melhor</span> Refinamento a partir do feedback do professor: fixo a leitura de maior confiança da passagem, para a placa final não degradar ao longo do vídeo.</li>
+      <li class="reveal"><span class="mono">vídeo honesto</span> Quando precisa de conferência o vídeo mostra "lido → cadastro [conferir]" em laranja, em vez de só a leitura bruta.</li>
+      <li class="reveal"><span class="mono">reprodutível</span> Seed fixa, versões pinadas no requirements.txt e conjunto de teste congelado, dividido por veículo e não por quadro.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== STACK / SOBRE ========== -->
+<section class="sec about" id="sobre" data-cam="CAM-05 · SOBRE">
+  <div class="wrap about-grid">
+    <figure class="me reveal">
+      <div class="me-frame"><img src="assets/lucas.jpg" alt="Foto de Lucas Borges Krziminski" width="400" height="400"><i class="scanline"></i><span class="cb tl"></span><span class="cb tr"></span><span class="cb bl"></span><span class="cb br"></span></div>
+      <figcaption class="mono tiny">pessoa · Lucas</figcaption>
+    </figure>
+    <div class="reveal" data-d="1">
+      <p class="kicker mono">08 / quem faz</p>
+      <h2>Lucas Borges Krziminski</h2>
+      <p>Estudo Análise e Desenvolvimento de Sistemas e trabalho com visão computacional na Granorte: identificar placas de caminhões e carros e, agora, avaliar o basculante, além da API que recebe os eventos, desenvolvida em dupla. Gosto de projeto em que o número precisa resistir à pergunta "isso é verdade?".</p>
+      <ul class="tags">
+        <li>Python</li><li>YOLOv8</li><li>fast-plate-ocr</li><li>open-image-models</li><li>Roboflow</li><li>PyTorch</li><li>OpenCV</li><li>Google Colab · GPU T4</li><li>ffmpeg</li><li>Git e GitHub</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTATO ========== -->
+<section id="contato" class="sec contact" data-cam="CAM-06 · CONTATO">
+  <div class="wrap">
+    <p class="kicker mono reveal">09 / contato</p>
+    <h2 class="big reveal" data-d="1">Quer ver ao vivo?<br><span class="hl">Eu mostro.</span></h2>
+    <div class="links reveal" data-d="2">
+      <a href="mailto:lucasborgesk0@gmail.com" data-detect="e-mail"><small class="mono">e-mail</small>lucasborgesk0@gmail.com<i>↗</i></a>
+      <a href="https://www.linkedin.com/in/lucas-borges-krziminski" target="_blank" rel="noopener" data-detect="linkedin"><small class="mono">linkedin</small>lucas-borges-krziminski<i>↗</i></a>
+      <a href="https://github.com/LucasBorgesKrz" target="_blank" rel="noopener" data-detect="github"><small class="mono">github</small>LucasBorgesKrz<i>↗</i></a>
+      <a href="assets/curriculo-lucas-borges-krziminski.pdf" target="_blank" rel="noopener" data-detect="currículo"><small class="mono">currículo</small>abrir em PDF<i>↗</i></a>
+    </div>
+    <footer class="foot mono tiny">© 2026 Lucas Borges Krziminski</footer>
+  </div>
+</section>
+
+</main>
+
+<button class="kbd-hint mono" id="kbd-hint" data-detect="buscar" aria-label="Abrir busca (Ctrl K)"><kbd>Ctrl</kbd><kbd>K</kbd> buscar</button>
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Busca rápida">
+  <div class="pal-box">
+    <input id="pal-in" class="mono" placeholder="Ir para… (placa, caminhão, basculante, moto, contato)" autocomplete="off" aria-label="Buscar">
+    <ul id="pal-list" role="listbox"></ul>
+    <p class="mono tiny">↑ ↓ navegar · Enter abrir · Esc fechar</p>
+  </div>
+</div>
+<div id="cursor" aria-hidden="true"><i class="ch"></i><span class="cl"></span></div>
+<script src="app.js"></script>
+<script src="lab.js"></script>
+<script src="leituras.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>
