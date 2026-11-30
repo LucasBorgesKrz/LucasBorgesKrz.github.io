@@ -82,7 +82,7 @@
 
   function select(i, scroll, first) {
     i = (i + CASES.length) % CASES.length;
-    if (i === cur) return;
+    if (i === cur) { if (!first && vid.readyState === 0) { playBtn.textContent = '❚❚'; vid.play().catch(() => {}); } return; }   // 1º caso ainda não carregado: clicar nele inicia o vídeo
     cur = i; const c = CASES[i];
     $$('button', list).forEach((b, k) => { b.setAttribute('aria-selected', k === i); });
     screen.classList.remove('glitch'); void screen.offsetWidth; screen.classList.add('glitch');
