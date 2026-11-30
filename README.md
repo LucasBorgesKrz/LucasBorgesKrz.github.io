@@ -9,14 +9,8 @@ Portfólio de visão computacional: leitura de placas de carros e caminhões em 
 - Simulador de votação entre quadros, feito com as leituras reais do OCR.
 - Alertas sonoros gerados por código, ficha técnica e decisões documentadas.
 
-## Como foi feito
-Site estático em HTML, CSS e JavaScript puros, sem build e sem dependências. Os vídeos ficam em `assets/media/` e as leituras do simulador em `leituras.js`.
-
-Para ver no computador, abra `index.html`. Se os vídeos não tocarem, sirva a pasta:
-
-```
-npx http-server . -p 5173
-```
+## Tecnologias
+HTML, CSS e JavaScript puros, sem build e sem dependências. Projeto de visão computacional com Python, YOLOv8, OCR e Roboflow.
 
 ## Contato
 - E-mail: lucasborgesk0@gmail.com
