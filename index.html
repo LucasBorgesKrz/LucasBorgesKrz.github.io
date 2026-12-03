@@ -41,8 +41,6 @@
   <a href="#topo" data-cam="CAM-01 · ABERTURA" aria-label="Abertura"><i></i><span>abertura</span></a>
   <a href="#projeto" data-cam="VISÃO GERAL" aria-label="Visão geral"><i></i><span>visão geral</span></a>
   <a href="#casos" data-cam="PAINEL DE CASOS" aria-label="Casos"><i></i><span>casos</span></a>
-  <a href="#placa" data-cam="CAM-02 · PLACA DO CARRO" aria-label="Placa"><i></i><span>placa</span></a>
-  <a href="#caminhao" data-cam="CAM-03 · CAMINHÃO À NOITE" aria-label="Caminhão"><i></i><span>caminhão</span></a>
   <a href="#simulador" data-cam="SIMULADOR DE VOTAÇÃO" aria-label="Simulador"><i></i><span>simulador</span></a>
   <a href="#basculante" data-cam="CAM-04 · BASCULANTE" aria-label="Basculante"><i></i><span>basculante</span></a>
   <a href="#decisoes" data-cam="LOG · DECISÕES" aria-label="Decisões"><i></i><span>decisões</span></a>
@@ -57,19 +55,24 @@
   <div class="hero-shade"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow reveal"><span class="dot"></span> estudante de Análise e Desenvolvimento de Sistemas · visão computacional</p>
+      <div class="who reveal">
+        <img src="assets/lucas.jpg" alt="Foto de Lucas Borges Krziminski" width="96" height="96">
+        <p class="eyebrow"><span class="dot"></span> estudante de Análise e Desenvolvimento de Sistemas · visão computacional</p>
+      </div>
       <h1 class="split" aria-label="Lucas Borges Krziminski">
         <span class="line"><span class="w">LUCAS</span> <span class="w">BORGES</span></span>
         <span class="line sub"><span class="w">KRZIMINSKI</span></span>
       </h1>
       <p class="lead reveal" data-d="1">Ensino câmera a <mark data-scramble="ler placa">ler placa</mark>. De caminhão, de noite, com farol na cara, e dizendo na hora quando <em>não tem certeza</em>.</p>
-      <p class="summary reveal" data-d="2"><b>Em resumo:</b> desenvolvi um sistema que lê a placa de carros e caminhões em vídeo e avisa quando precisa de conferência humana. Também comecei a mesma ideia para saber se a caçamba de um caminhão está cheia ou vazia.</p>
+      <p class="summary reveal" data-d="2"><b>Em resumo:</b> estudo Análise e Desenvolvimento de Sistemas e desenvolvi, na Granorte, um sistema que lê a placa de carros e caminhões em vídeo e avisa quando precisa de conferência humana. Também comecei a mesma ideia para saber se a caçamba de um caminhão está cheia ou vazia.</p>
       <div class="cta reveal" data-d="2">
         <a class="btn primary" href="#casos" data-detect="painel de casos">Ver os resultados em vídeo</a>
-        <a class="btn" href="#decisoes" data-detect="decisões">O que decidi e por quê</a>
         <a class="btn" href="assets/curriculo-lucas-borges-krziminski.pdf" target="_blank" rel="noopener" data-detect="currículo">Currículo (PDF)</a>
         <a class="btn" href="#contato" data-detect="contato">Contato</a>
       </div>
+      <ul class="tags reveal" data-d="2" aria-label="Tecnologias">
+        <li>Python</li><li>YOLOv8</li><li>fast-plate-ocr</li><li>Roboflow</li><li>PyTorch</li><li>OpenCV</li><li>Google Colab</li><li>Git e GitHub</li>
+      </ul>
       <dl class="stats reveal" data-d="3">
         <div><dt><span data-count="223">0</span>/<span data-count="223">0</span></dt><dd>leituras iguais do OCR na placa do carro, sem cadastro</dd></div>
         <div><dt><span data-count="2">0</span></dt><dd>passagens reais validadas ponta a ponta</dd></div>
@@ -115,7 +118,8 @@
       <li><b>06</b><span>Evento e alerta</span><small>JSON, faixa e som</small></li>
     </ol>
 
-    <h3 class="sheet-title reveal">Ficha técnica</h3>
+    <details class="fold reveal">
+      <summary><b>Ficha técnica completa</b><span>modelos, dataset, métricas e reprodutibilidade</span></summary>
     <dl class="sheet reveal">
       <div><dt>Detector de placas nos vídeos</dt><dd>open-image-models · <span class="mono">yolo-v9-t-640-license-plate-end2end</span></dd></div>
       <div><dt>Detector treinado (linha de base)</dt><dd>YOLOv8s (Ultralytics 8.4.178), treinado no Google Colab com GPU Tesla T4</dd></div>
@@ -130,6 +134,7 @@
       <div><dt>Conjunto de teste</dt><dd>2 passagens reais (carro e caminhão), validadas ponta a ponta. A avaliação estatística está planejada com 5 a 10 passagens.</dd></div>
       <div><dt>Reprodutibilidade</dt><dd>seed 28, versões fixas no <span class="mono">requirements.txt</span>, chave do Roboflow nos Secrets do Colab</dd></div>
     </dl>
+    </details>
   </div>
 </section>
 
@@ -170,18 +175,10 @@
         <pre class="json" id="lab-json" aria-live="polite"></pre>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ========== PLACA DO CARRO ========== -->
-<section id="placa" class="sec" data-cam="CAM-02 · PLACA DO CARRO">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="kicker mono">03 / placa do carro</p>
-      <h2>Placa achada, lida, <span class="hl">confirmada</span>.</h2>
-      <p>De dia, câmera na mão, carro em movimento. O detector acompanha a placa quadro a quadro e o OCR lê de novo a cada um. Aqui o resultado é o vídeo, não um slide.</p>
-    </header>
-
+    <details class="fold reveal" id="placa">
+      <summary><b>Carro de dia</b><span>Placa achada, lida e confirmada · 223 de 223 leituras iguais</span></summary>
+      <p class="fold-lead">De dia, câmera na mão, carro em movimento. O detector acompanha a placa quadro a quadro e o OCR lê de novo a cada um. Aqui o resultado é o vídeo, não um slide.</p>
     <div class="stage-grid">
       <figure class="stage reveal" data-d="1">
         <div class="frame">
@@ -204,18 +201,11 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
+    </details>
 
-<!-- ========== CAMINHÃO ========== -->
-<section id="caminhao" class="sec dark" data-cam="CAM-03 · CAMINHÃO À NOITE">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="kicker mono">04 / caminhão à noite</p>
-      <h2>O difícil: farol, neblina e um <span class="hl amber">G</span> que parece 6.</h2>
-      <p>O mesmo sistema, na pior condição que eu tinha. Aqui o sistema fez o que foi projetado: em vez de cravar uma placa incerta, marcou <b class="amber">conferir</b>.</p>
-    </header>
-
+    <details class="fold reveal" id="caminhao">
+      <summary><b>Caminhão à noite</b><span>Farol, neblina e um <u>G</u> que parece 6 · o sistema marcou “conferir”</span></summary>
+      <p class="fold-lead">O mesmo sistema, na pior condição que eu tinha. Em vez de cravar uma placa incerta, ele marcou <b class="amber">conferir</b>.</p>
     <div class="stage-grid rev">
       <div class="panel reveal" data-d="1">
         <p class="mono tiny">VOTAÇÃO ENTRE QUADROS</p>
@@ -259,14 +249,16 @@
       </div>
       <div class="banner" id="banner" aria-live="polite"></div>
     </div>
+    </details>
   </div>
 </section>
+
 
 <!-- ========== SIMULADOR DE VOTAÇÃO ========== -->
 <section id="simulador" class="sec" data-cam="SIMULADOR DE VOTAÇÃO">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="kicker mono">05 / simulador de votação</p>
+      <p class="kicker mono">03 / simulador de votação</p>
       <h2>Mude o peso. <span class="hl">Veja a placa mudar.</span></h2>
       <p>Cada ponto abaixo é uma leitura real do OCR no vídeo do caminhão à noite: 591 leituras válidas, tiradas do arquivo que o meu pipeline gerou. Escolha como os quadros votam e veja qual placa vence.</p>
     </header>
@@ -308,7 +300,7 @@
 <section id="basculante" class="sec" data-cam="CAM-04 · BASCULANTE">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="kicker mono">06 / basculante</p>
+      <p class="kicker mono">04 / basculante</p>
       <h2>Olhar dentro da <span class="hl">caçamba</span>.</h2>
       <p>A mesma ideia aplicada a outro problema: câmera de cima, caminhão entrando ou saindo da balança, e o modelo dizendo o que há dentro da caçamba. O trabalho tem duas gerações: a primeira já entrega resultado em vídeo, a segunda está em andamento.</p>
     </header>
@@ -329,11 +321,9 @@
       </figure>
     </div>
 
-    <div class="gen reveal" style="margin-top:80px">
-      <span class="chip">em andamento</span>
-      <h3>Geração 2: caçamba limpa ou suja</h3>
-      <p>Câmera <b>Entrada Basculante</b>, de dia. O interior só aparece por poucos segundos, quando o caminhão está entrando e perto da câmera. A primeira tarefa é achar e rotular esses quadros.</p>
-    </div>
+    <details class="fold reveal">
+      <summary><b>Geração 2: caçamba limpa ou suja</b><span>em andamento · fase de rotulagem no Roboflow</span></summary>
+      <p class="fold-lead">Câmera <b>Entrada Basculante</b>, de dia. O interior só aparece por poucos segundos, quando o caminhão está entrando e perto da câmera. A primeira tarefa é achar e rotular esses quadros.</p>
     <div class="stage-grid">
       <figure class="stage reveal" data-d="1">
         <div class="frame">
@@ -359,6 +349,7 @@
         </div>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -366,7 +357,7 @@
 <section id="decisoes" class="sec dark" data-cam="LOG · DECISÕES">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="kicker mono">07 / validação e decisões</p>
+      <p class="kicker mono">05 / validação e decisões</p>
       <h2>Número bom é o que <span class="hl">resiste à pergunta</span>.</h2>
       <p>Antes de apresentar qualquer resultado, conferi como ele foi medido. Essas verificações mudaram decisões do projeto, e cada uma está documentada.</p>
     </header>
@@ -380,6 +371,8 @@
       <article class="find reveal" data-d="2"><span class="mono">verificação 06</span><h3>Credenciais fora do código</h3><p>A chave do Roboflow passou a ser lida dos Secrets do Colab, e a anterior será revogada.</p></article>
     </div>
 
+    <details class="fold reveal">
+      <summary><b>Mais decisões de projeto</b><span>fim de passagem, estabilidade, vídeo honesto, reprodutível</span></summary>
     <div class="gap reveal">
       <div class="gap-copy">
         <p class="kicker mono">decisão · fim de passagem (gap_seg)</p>
@@ -402,31 +395,14 @@
       <li class="reveal"><span class="mono">vídeo honesto</span> Quando precisa de conferência o vídeo mostra "lido → cadastro [conferir]" em laranja, em vez de só a leitura bruta.</li>
       <li class="reveal"><span class="mono">reprodutível</span> Seed fixa, versões pinadas no requirements.txt e conjunto de teste congelado, dividido por veículo e não por quadro.</li>
     </ol>
-  </div>
-</section>
-
-<!-- ========== STACK / SOBRE ========== -->
-<section class="sec about" id="sobre" data-cam="CAM-05 · SOBRE">
-  <div class="wrap about-grid">
-    <figure class="me reveal">
-      <div class="me-frame"><img src="assets/lucas.jpg" alt="Foto de Lucas Borges Krziminski" width="400" height="400"><i class="scanline"></i><span class="cb tl"></span><span class="cb tr"></span><span class="cb bl"></span><span class="cb br"></span></div>
-      <figcaption class="mono tiny">pessoa · Lucas</figcaption>
-    </figure>
-    <div class="reveal" data-d="1">
-      <p class="kicker mono">08 / quem faz</p>
-      <h2>Lucas Borges Krziminski</h2>
-      <p>Estudo Análise e Desenvolvimento de Sistemas e trabalho com visão computacional na Granorte: identificar placas de caminhões e carros e, agora, avaliar o basculante, além da API que recebe os eventos, desenvolvida em dupla. Gosto de projeto em que o número precisa resistir à pergunta "isso é verdade?".</p>
-      <ul class="tags">
-        <li>Python</li><li>YOLOv8</li><li>fast-plate-ocr</li><li>open-image-models</li><li>Roboflow</li><li>PyTorch</li><li>OpenCV</li><li>Google Colab · GPU T4</li><li>ffmpeg</li><li>Git e GitHub</li>
-      </ul>
-    </div>
+    </details>
   </div>
 </section>
 
 <!-- ========== CONTATO ========== -->
 <section id="contato" class="sec contact" data-cam="CAM-06 · CONTATO">
   <div class="wrap">
-    <p class="kicker mono reveal">09 / contato</p>
+    <p class="kicker mono reveal">06 / contato</p>
     <h2 class="big reveal" data-d="1">Quer ver ao vivo?<br><span class="hl">Eu mostro.</span></h2>
     <div class="links reveal" data-d="2">
       <a href="mailto:lucasborgesk0@gmail.com" data-detect="e-mail"><small class="mono">e-mail</small>lucasborgesk0@gmail.com<i>↗</i></a>

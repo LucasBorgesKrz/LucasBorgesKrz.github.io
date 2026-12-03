@@ -123,12 +123,12 @@
 
   /* ================= PALETA DE COMANDOS ================= */
   const pal = $('#pal'), palIn = $('#pal-in'), palList = $('#pal-list');
-  const go = id => () => { $(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  const go = id => () => { const el = $(id); if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
   const ITEMS = [
     ['Visão geral e ficha técnica', 'seção', go('#projeto')],
     ['Painel de casos', 'seção', go('#casos')],
-    ['Placa do carro', 'seção', go('#placa')],
-    ['Caminhão à noite e alertas sonoros', 'seção', go('#caminhao')],
+    ['Carro de dia: placa lida', 'detalhe', go('#placa')],
+    ['Caminhão à noite e alertas sonoros', 'detalhe', go('#caminhao')],
     ['Simulador de votação', 'seção', go('#simulador')],
     ['Basculante', 'seção', go('#basculante')],
     ['Validação e decisões', 'seção', go('#decisoes')],
