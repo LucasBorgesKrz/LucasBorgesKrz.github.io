@@ -457,3 +457,25 @@ h1{font-size:clamp(2.6rem,7vw,5.6rem)}
 .stats{gap:18px}
 .stats dt{font-size:1.6rem}
 .scroll-hint{display:none}
+
+/* foto grande com efeito de detector */
+.who img{display:none}
+.hero-side{display:grid;gap:16px;width:min(340px,100%);justify-self:end}
+.hero-side .me{margin:0}
+.hero-side .me-frame{border-radius:8px;border:1px solid rgba(61,255,143,.35);box-shadow:0 0 40px rgba(61,255,143,.12)}
+.hero-side .me-frame img{aspect-ratio:1/.82;object-position:center 20%}
+.hero-side .me figcaption{text-align:left;margin-top:8px;color:var(--ok)}
+.hero-side .plate-card{padding:16px 18px}
+.hero-side .plate-card .plate-note{font-size:.8rem}
+@media (max-width:980px){
+  .hero-side{justify-self:start;width:min(300px,100%);order:-1}
+  .hero-grid{gap:28px}
+}
+.hero-side{width:min(300px,100%);gap:12px}
+.hero-side .me-frame img{aspect-ratio:1/.74;object-position:center 18%}
+.hero-side .plate-card{padding:14px 16px}
+.hero-side .plate-card .plate-note{font-size:.76rem;margin:8px 0}
+.hero-side .plate{transform:scale(.9);transform-origin:left center}
+.hero-side .me-frame img{aspect-ratio:1/.64;object-position:center 15%}
+.hero-side .me-frame img{height:auto;display:block;aspect-ratio:1/.68}
+.hero-side .me-frame img{aspect-ratio:1/.92;object-position:center 12%}
